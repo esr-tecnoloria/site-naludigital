@@ -1,0 +1,94 @@
+/* Página de orçamento. Usa os tokens de nalu.css. */
+.pg-orcamento .topo{position:sticky;top:0}
+.pg-orcamento main{scroll-margin-top:68px}
+.orc{background:linear-gradient(#fff,#d3f2f3);padding-top:clamp(32px,5vw,72px)}
+.orc-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px 72px;align-items:start}
+.orc-intro{position:sticky;top:100px}
+.orc-intro h1{font-size:clamp(2.2rem,4.6vw,3.75rem);font-weight:800;color:var(--texto)}
+.orc-intro p{margin-top:18px;font-size:1.1875rem;color:var(--texto-suave);max-width:36ch}
+.orc-arte{display:block;width:100%;max-width:460px;margin-top:40px}
+
+.painel{background:var(--branco);border-radius:28px;padding:clamp(22px,3vw,40px);box-shadow:0 1px 0 #0a235014,0 20px 40px -24px #0a235040}
+.campo{display:block;border:0;padding:0;margin:0 0 26px}
+.campo>span,.campo legend{display:block;font-weight:700;margin-bottom:10px;padding:0}
+.campo small{font-weight:400;color:var(--texto-suave)}
+textarea,input:not([type]){width:100%;font:inherit;font-size:16px;color:var(--texto);background:var(--espuma);border:2px solid #b9dfe6;border-radius:14px;padding:12px 14px}
+textarea{resize:vertical;min-height:150px;line-height:1.5}
+textarea:focus,input:not([type]):focus{outline:none;border-color:var(--agua)}
+textarea[aria-invalid=true]{border-color:#c2410c}
+.exemplos{display:flex;flex-wrap:wrap;gap:8px;margin:-14px 0 26px}
+.exemplos button{font:inherit;font-size:.9375rem;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid #b9dfe6;background:var(--branco);color:var(--texto);cursor:pointer}
+.exemplos button:hover{border-color:var(--agua)}
+.exemplos::before{content:"Ou comece por um exemplo:";width:100%;font-size:.9375rem;color:var(--texto-suave)}
+.erro-campo{color:#b23a0c;font-weight:600;margin:-16px 0 20px}
+.opcoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opcoes label{position:relative}
+.opcoes input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opcoes span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 8px;border-radius:12px;border:2px solid #b9dfe6;font-weight:600;font-size:.9375rem;line-height:1.2}
+.opcoes input:checked+span{background:var(--fundo-mar);border-color:var(--fundo-mar);color:var(--branco)}
+.opcoes input:focus-visible+span{outline:3px solid var(--foco);outline-offset:3px}
+.soltar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-height:72px;padding:14px 18px;border:2px dashed #8ccfd9;border-radius:14px;cursor:pointer;background:var(--espuma)}
+.soltar.sobre,.soltar:hover{border-color:var(--agua)}
+.soltar input{position:absolute;opacity:0;width:1px;height:1px}
+.soltar:focus-within{outline:3px solid var(--foco);outline-offset:3px}
+.soltar strong{color:var(--agua)}
+.soltar span{font-size:.9375rem;color:var(--texto-suave)}
+.planilha{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:14px 18px;border-radius:14px;background:#e3f7f6}
+.planilha ul{margin:6px 0 0;padding-left:18px;font-size:.9375rem}
+.planilha button{font:inherit;font-weight:600;min-height:44px;background:none;border:0;color:var(--agua);text-decoration:underline;cursor:pointer}
+.nota{font-size:.875rem;color:var(--texto-suave);margin-top:10px}
+.enviar{width:100%;justify-content:center;font-size:1.0625rem;border:0;cursor:pointer}
+.enviar:disabled{opacity:.6;cursor:wait}
+
+.carregando{text-align:center;padding:48px 0}
+.carregando svg{width:200px;height:60px;overflow:hidden}
+.corre-onda{animation:onda 1.2s linear infinite}
+@keyframes onda{to{transform:translateX(100px)}}
+.carregando p{font-weight:700;font-size:1.25rem;margin-top:16px}
+.carregando small{color:var(--texto-suave)}
+
+.resultado:focus{outline:none}
+.res-codigo{font-size:.9375rem;color:var(--texto-suave)}
+.res-tipo{font-size:clamp(1.4rem,2.4vw,1.75rem);margin-top:6px}
+.res-valor{margin:20px 0 6px;padding:22px 24px;border-radius:20px;background:var(--fundo-mar);color:var(--branco)}
+.res-valor span{display:block;color:var(--texto-inverso-suave);font-size:.9375rem}
+.res-valor strong{display:block;font:800 clamp(1.9rem,4.2vw,2.75rem)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;margin:6px 0}
+.res-valor em{font-style:normal;color:var(--texto-inverso-suave)}
+.res-aviso{font-size:.875rem;color:var(--texto-suave);margin-bottom:22px}
+.resultado h3{font-size:1.125rem;margin:24px 0 10px}
+.res-modulos{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.res-modulos li{padding:12px 16px;border-radius:14px;background:var(--espuma)}
+.res-modulos b{display:block}
+.res-modulos span{font-size:.9375rem;color:var(--texto-suave)}
+.res-duvidas{padding-left:20px;margin:0}
+.res-duvidas li+li{margin-top:6px}
+.res-acoes{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px}
+.res-acoes .botao{background:#1fa855;color:#fff}
+.res-acoes .botao:hover{background:#178a45}
+.res-acoes button{font:inherit;font-weight:700;min-height:44px;background:none;border:0;color:var(--agua);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+
+.jornada{background:var(--fundo-mar);color:var(--texto-inverso)}
+.jornada h2{max-width:16ch}
+.jornada-sub{margin-top:14px;max-width:52ch;color:var(--texto-inverso-suave);font-size:1.125rem}
+.jornada-onda{display:block;width:100%;height:60px;margin-top:48px}
+.etapas{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.etapas b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--crista);color:var(--fundo-mar);font:800 1.25rem Montserrat,sans-serif;margin-bottom:16px}
+.etapas li:last-child b{background:var(--sol)}
+.etapas h3{font-size:1.1875rem}
+.etapas p{margin-top:8px;color:var(--texto-inverso-suave);font-size:1rem}
+.pg-orcamento .contato{background:var(--espuma);color:var(--texto)}
+.pg-orcamento .contato footer{color:var(--texto-suave);margin-top:48px;overflow-wrap:anywhere}
+
+@media(max-width:960px){
+  .orc-grade{grid-template-columns:minmax(0,1fr)}
+  .orc-intro{position:static}
+  .orc-arte{display:none}
+  .etapas{grid-template-columns:minmax(0,1fr);gap:0}
+  .etapas li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:18px;padding-bottom:28px}
+  .etapas li b{grid-row:span 2;margin:0}
+  .jornada-onda{display:none}
+  .etapas{margin-top:36px}
+}
+@media(max-width:520px){.opcoes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.corre-onda{animation:none}}
+.painel{scroll-margin-top:84px}

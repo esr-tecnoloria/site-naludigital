@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto custa o seu sistema? | Nalu Digital</title>
+<meta name="description" content="Conte o que o seu negócio precisa, envie a planilha que você usa hoje e veja na hora uma faixa de valor para um sistema próprio.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://naludigital.com.br/orcamento/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://naludigital.com.br/orcamento/">
+<meta property="og:title" content="Quanto custa o seu sistema?">
+<meta property="og:description" content="Conte o que você precisa e veja o valor na hora.">
+<meta property="og:image" content="https://naludigital.com.br/assets/og.png">
+<link rel="icon" href="../assets/nalu-marca.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fontes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/nalu.css">
+<link rel="stylesheet" href="../assets/orcamento.css">
+<script src="../assets/orcamento.js" defer></script>
+</head>
+<body class="pg-orcamento">
+<header class="topo rolou">
+<a class="marca" href="../"><img src="../assets/nalu-marca.svg" alt="" width="52" height="32">Nalu Digital</a>
+<nav aria-label="Principal"><a href="../#servicos">Serviços</a><a href="#jornada">Como funciona</a></nav>
+<a class="falar" href="../#contato">Contato</a>
+</header>
+
+<main>
+<section class="orc faixa">
+<div class="miolo orc-grade">
+<div class="orc-intro">
+<h1>Sua planilha pode virar um sistema</h1>
+<p>Conte o que você precisa, envie a planilha que usa hoje se tiver, e veja na hora quanto custa um sistema feito para o seu negócio.</p>
+<svg class="orc-arte" viewBox="0 0 480 220" aria-hidden="true">
+<rect x="20" y="30" width="190" height="150" rx="10" fill="#fff" stroke="#175a86" stroke-width="4"/>
+<path d="M20 70h190M20 110h190M20 150h190M85 30v150M150 30v150" stroke="#a9e6ea" stroke-width="3"/>
+<path d="M20 52h190" stroke="#175a86" stroke-width="4"/>
+<path d="M224 105c30-34 54-34 80 0s50 34 80 0" fill="none" stroke="#4ad8d2" stroke-width="10" stroke-linecap="round"/>
+<path d="M370 88l18 17-18 17" fill="none" stroke="#4ad8d2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="300" y="140" width="170" height="70" rx="12" fill="#0a2350"/>
+<rect x="316" y="156" width="60" height="38" rx="6" fill="#4ad8d2"/><rect x="386" y="156" width="68" height="16" rx="5" fill="#ff7a45"/><rect x="386" y="178" width="46" height="16" rx="5" fill="#2a8fb0"/>
+</svg>
+</div>
+
+<div class="painel" id="painel" aria-live="polite">
+<form id="form" novalidate>
+<label class="campo" for="descricao"><span>O que você quer que o sistema faça?</span>
+<textarea id="descricao" name="descricao" rows="6" maxlength="4000" required placeholder="Ex.: tenho uma loja de bolos, anoto os pedidos numa planilha e esqueço de cobrar. Quero ver os pedidos do dia, quem já pagou e avisar o cliente pelo WhatsApp."></textarea></label>
+<div class="exemplos" aria-label="Exemplos para começar">
+<button type="button" data-ex="Tenho um salão com 4 profissionais. A agenda é no caderno e no WhatsApp. Quero que as clientes marquem horário sozinhas, recebam lembrete e eu veja quanto cada profissional faturou no mês.">Agenda de salão</button>
+<button type="button" data-ex="Tenho uma loja e controlo produtos, estoque e vendas numa planilha. Quero saber o que está acabando, registrar as vendas do dia e ver o lucro do mês.">Estoque e vendas</button>
+<button type="button" data-ex="Tenho uma oficina e anoto ordens de serviço e peças numa planilha. Quero abrir a OS no sistema, acompanhar o que está em andamento e mandar o orçamento para o cliente.">Ordens de serviço</button>
+</div>
+<p class="erro-campo" id="erro-descricao" hidden></p>
+
+<label class="campo" for="negocio"><span>Qual é o seu negócio? <small>opcional</small></span>
+<input id="negocio" name="negocio" maxlength="120" autocomplete="organization" placeholder="Ex.: confeitaria, oficina, clínica"></label>
+
+<fieldset class="campo"><legend>Quantas pessoas vão usar?</legend>
+<div class="opcoes">
+<label><input type="radio" name="usuarios" value="1-3" checked><span>1 a 3</span></label>
+<label><input type="radio" name="usuarios" value="4-10"><span>4 a 10</span></label>
+<label><input type="radio" name="usuarios" value="11-50"><span>11 a 50</span></label>
+<label><input type="radio" name="usuarios" value="50+"><span>Mais de 50</span></label>
+</div></fieldset>
+
+<fieldset class="campo"><legend>Onde vão usar?</legend>
+<div class="opcoes">
+<label><input type="radio" name="plataforma" value="web"><span>Computador</span></label>
+<label><input type="radio" name="plataforma" value="celular"><span>Celular (app)</span></label>
+<label><input type="radio" name="plataforma" value="web_e_celular"><span>Os dois</span></label>
+<label><input type="radio" name="plataforma" value="nao_sei" checked><span>Não sei</span></label>
+</div></fieldset>
+
+<div class="campo">
+<span id="rotulo-planilha">Tem uma planilha que controla isso hoje? <small>opcional</small></span>
+<label class="soltar" id="soltar" for="arquivo">
+<input id="arquivo" type="file" accept=".xlsx,.xls,.xlsm,.csv,.ods" aria-describedby="rotulo-planilha nota-planilha">
+<strong>Enviar planilha</strong><span>Excel, CSV ou ODS, até 10 MB</span>
+</label>
+<div class="planilha" id="planilha" hidden><div id="planilha-resumo"></div><button type="button" id="tirar">Remover</button></div>
+<p class="nota" id="nota-planilha">A planilha é lida no seu navegador. Só enviamos os nomes das abas e colunas e até 3 linhas de exemplo, com telefones e e-mails escondidos.</p>
+</div>
+
+<button class="botao enviar" type="submit" id="enviar">Ver o valor</button>
+</form>
+
+<div id="carregando" class="carregando" hidden>
+<svg viewBox="0 0 200 60" aria-hidden="true"><path class="corre-onda" d="M-100 30q25-22 50 0t50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#4ad8d2" stroke-width="8" stroke-linecap="round"/></svg>
+<p id="etapa">Lendo o seu pedido…</p>
+<small>Leva uns 10 segundos.</small>
+</div>
+
+<div id="resultado" class="resultado" hidden tabindex="-1"></div>
+</div>
+</div>
+</section>
+
+<section class="jornada faixa" id="jornada"><div class="miolo">
+<h2>Tudo online, do começo ao fim</h2>
+<p class="jornada-sub">Você não precisa sair de casa nem entender de tecnologia. E só paga quando recebe o sistema pronto.</p>
+<svg class="jornada-onda" viewBox="0 0 1240 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C80 40 100 20 155 20S230 40 310 40 400 20 465 20 540 40 620 40 710 20 775 20 850 40 930 40 1020 20 1085 20 1160 40 1240 40" fill="none" stroke="#4ad8d2" stroke-width="6"/></svg>
+<ol class="etapas">
+<li><b>1</b><h3>Você conta o que precisa</h3><p>Por aqui ou no WhatsApp, do seu jeito. Se tiver planilha, melhor.</p></li>
+<li><b>2</b><h3>Mostramos um protótipo</h3><p>Você vê as telas do seu sistema funcionando antes de decidir.</p></li>
+<li><b>3</b><h3>Você aprova</h3><p>Ajustamos o que for preciso. Se não gostar, não paga nada.</p></li>
+<li><b>4</b><h3>A gente desenvolve</h3><p>Você acompanha cada entrega por videochamada e WhatsApp.</p></li>
+<li><b>5</b><h3>Você paga na entrega</h3><p>O pagamento é feito quando o sistema está pronto e no ar.</p></li>
+</ol>
+</div></section>
+
+<section class="contato faixa"><div class="miolo">
+<h2>Prefere conversar direto?</h2>
+<a class="botao" href="https://wa.me/5511943033112?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20um%20sistema%20para%20o%20meu%20neg%C3%B3cio.">Conversar no WhatsApp</a>
+<footer>© 2026 Nalu Digital · contato@esrtecnologia.com.br · (11) 94303-3112</footer>
+</div></section>
+</main>
+</body>
+</html>
