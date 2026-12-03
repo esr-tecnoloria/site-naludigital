@@ -125,28 +125,39 @@
   }
 
   function mostrarResultado(o, corpo) {
+    const faixa = (x) => `${reais(x.minCents)} a ${reais(x.maxCents)}`;
+    const lista = (itens) => `<ul class="res-itens">${itens.map((m) => `<li><b>${esc(m.nome)}</b><span>${esc(m.descricao)}</span></li>`).join('')}</ul>`;
+    const base = `Olá! Fiz o orçamento ${o.codigo} no site da Nalu (${o.tipo}).`;
     let html = `<p class="res-codigo">Orçamento ${esc(o.codigo)}</p>`;
     if (!o.entendido) {
       html += `<h2 class="res-tipo">Não conseguimos entender bem o pedido</h2>
         <p style="margin-top:12px">Conte com outras palavras o que você controla hoje e o que quer que o sistema faça. Ou mande direto para a gente.</p>
         ${acoes(whats(`Olá! Quero um sistema para o meu negócio: ${corpo.descricao}`), 'Explicar no WhatsApp')}`;
     } else {
-      html += `<h2 class="res-tipo">${esc(o.tipo)}</h2>`;
-      if (o.faixa) {
-        const prazo = o.prazoSemanas ? `<em>Prazo estimado: ${o.prazoSemanas.min} a ${o.prazoSemanas.max} semanas</em>` : '';
-        html += `<div class="res-valor"><span>Faixa de valor</span><strong>${reais(o.faixa.minCents)} a ${reais(o.faixa.maxCents)}</strong>${prazo}</div>
-          <p class="res-aviso">Estimativa inicial, feita com ajuda de inteligência artificial. O valor final é fechado depois do protótipo, e você só paga na entrega.</p>`;
-      } else if (o.grande) {
-        html += `<div class="res-valor"><span>Faixa de valor</span><strong>Projeto maior</strong><em>Esse sistema tem muitas partes. Vale uma conversa para dividir em etapas e caber no seu orçamento.</em></div>`;
+      html += `<h2 class="res-tipo">${esc(o.tipo)}</h2><p class="res-resumo">${esc(o.resumo)}</p>`;
+      if (o.opcoes.length) html += `<h3 class="res-escolha">Escolha por onde começar</h3>`;
+      o.opcoes.forEach((op, i) => {
+        const msg = `${base} Tenho interesse na opção ${op.nome} (${faixa(op)}) e quero ver o protótipo.`;
+        html += `<article class="opcao${op.atendeTudo ? ' destaque' : ''}">
+          ${op.atendeTudo ? '<p class="selo">A mais completa</p>' : ''}
+          <header><h4>${esc(op.nome)}</h4><strong>${faixa(op)}</strong></header>
+          ${i ? `<p class="mais">Tudo do ${esc(o.opcoes[i - 1].nome)}, mais:</p>` : ''}
+          ${lista(op.itens)}
+          <a class="botao" href="${esc(whats(msg))}">Quero o ${esc(op.nome)}</a>
+        </article>`;
+      });
+      if (o.conversa.length) {
+        const msg = `${base} Quero agendar uma conversa sobre: ${o.conversa.map((c) => c.nome).join(', ')}.`;
+        html += `<article class="opcao conversa">
+          <header><h4>Sob medida</h4><strong>Acima de ${reais(15_000_00)}</strong></header>
+          <p class="mais">${o.opcoes.length ? 'Tudo das opções acima, mais o que liga o sistema a outros serviços:' : 'O que você pediu liga o sistema a outros serviços. Isso a gente acerta numa conversa:'}</p>
+          ${lista(o.conversa)}
+          <a class="botao" href="${esc(whats(msg))}">Agendar uma conversa</a>
+        </article>`;
       }
-      html += `<p>${esc(o.resumo)}</p>
-        <h3>O que entra</h3><ul class="res-modulos">${o.modulos.map((m) => `<li><b>${esc(m.nome)}</b><span>${esc(m.descricao)}</span></li>`).join('')}
-        <li><b>Acesso e usuários</b><span>Login, permissões e painel inicial.</span></li></ul>`;
-      if (o.integracoes.length) html += `<h3>Integrações</h3><p>${o.integracoes.map(esc).join(', ')}</p>`;
-      if (o.duvidas.length) html += `<h3>Para fechar o valor, vamos te perguntar</h3><ul class="res-duvidas">${o.duvidas.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>`;
-      const valor = o.faixa ? ` entre ${reais(o.faixa.minCents)} e ${reais(o.faixa.maxCents)}` : '';
-      const msg = `Olá! Fiz o orçamento ${o.codigo} no site da Nalu: ${o.tipo}${valor}. Quero conversar sobre esse valor e ver o protótipo.`;
-      html += acoes(whats(msg), o.faixa ? 'Falar sobre esse valor no WhatsApp' : 'Conversar no WhatsApp');
+      html += `<p class="res-aviso">Valores de referência, montados com ajuda de inteligência artificial. O valor final é fechado depois do protótipo, e você só paga na entrega.</p>`;
+      if (o.duvidas.length) html += `<h3>Para escolher a opção, vale pensar</h3><ul class="res-duvidas">${o.duvidas.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>`;
+      html += `<div class="res-acoes"><button type="button" data-refazer>Mudar a descrição</button></div>`;
     }
     resultado.innerHTML = html;
     estado('resultado');
