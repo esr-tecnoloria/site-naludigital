@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="20 30 1587 980" role="img" aria-label="Nalu Digital">
+<defs>
+<linearGradient id="p" gradientUnits="userSpaceOnUse" x1="135" y1="977" x2="470" y2="130"><stop offset="0" stop-color="#49dcd9"/><stop offset=".33" stop-color="#2b84a3"/><stop offset=".58" stop-color="#1d5a85"/><stop offset=".86" stop-color="#10305f"/><stop offset="1" stop-color="#061b4b"/></linearGradient>
+<linearGradient id="d" gradientUnits="userSpaceOnUse" x1="560" y1="50" x2="1060" y2="992"><stop offset="0" stop-color="#4ad8d2"/><stop offset=".6" stop-color="#40c4cb"/><stop offset="1" stop-color="#2699bf"/></linearGradient>
+<linearGradient id="f" gradientUnits="userSpaceOnUse" x1="470" y1="982" x2="705" y2="480"><stop offset="0" stop-color="#2a7f9f"/><stop offset=".35" stop-color="#1d5a85"/><stop offset=".78" stop-color="#10305f"/><stop offset="1" stop-color="#05204d"/></linearGradient>
+<path id="t" fill="url(#f)" d="M335 723L372 803C385 830 400 841 428 841C460 841 480 826 490 800L652 412L680 440L775 600L757 625L641 895C615 950 570 982 512 982C455 982 403 955 377 897L320 760Z"/>
+<path id="l" fill="url(#p)" d="M40 977L390 148C400 125 415 104 440 104C480 104 520 130 550 208L230 977Z"/>
+</defs>
+<use xlink:href="#t"/><use xlink:href="#t" transform="rotate(180 813.5 520)"/>
+<use xlink:href="#l"/><use xlink:href="#l" transform="rotate(180 813.5 520)"/>
+<path fill="url(#d)" d="M411 106C448 66 505 50 560 50C640 50 695 85 725 145L1085 868C1110 918 1140 937 1187 936C1200 936 1208 936 1216 934C1178 976 1120 990 1067 990C987 990 932 955 902 895L550 208C520 130 480 104 440 104C428 104 420 104 411 106Z"/>
+</svg>
